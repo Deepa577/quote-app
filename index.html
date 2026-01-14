@@ -10,23 +10,26 @@
     <div class="bubbles"></div>
 
     <div class="container">
+
         <div id="nameBox">
             <h2>What's your name?</h2>
             <input type="text" id="userName" placeholder="Enter your name">
-            <button onclick="saveName()">Continue</button>
+            <button onclick="saveName()">Start</button>
         </div>
-        <audio id="bgMusic" src="C:\Users\SATISHMOURYA\Downloads\baatein\song.mp3.mp3" loop></audio>
-        <button id="playMusicBtn">Play Music 🎵</button>
-
-
 
         <div id="quoteBox" style="display:none;">
             <h2 id="greeting"></h2>
             <p id="quoteText"></p>
-            <button onclick="nextQuote()">Next Quote</button>
+
+            <button onclick="nextQuote()">Next</button>
             <button onclick="saveQuote()">Save ❤️</button>
+
+            <audio id="bgMusic" src="song.mp3" loop></audio>
+            <button id="musicBtn" onclick="toggleMusic()">Play Music 🎵</button>
         </div>
+
     </div>
+
 
     <script src="script.js"></script>
 </body>

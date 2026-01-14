@@ -244,20 +244,6 @@ log puchne aayenge toh sauda karenge`,
 ];
 
 let currentIndex = 0;
-let userName = "";
-
-function saveName() {
-    userName = document.getElementById("userName").value;
-    if (userName === "") return;
-
-    document.getElementById("nameBox").style.display = "none";
-    document.getElementById("quoteBox").style.display = "block";
-
-    document.getElementById("greeting").innerText =
-        "Hi " + userName + ", kaise hoo";
-
-    showQuote();
-}
 
 function showQuote() {
     document.getElementById("quoteText").innerText = quotes[currentIndex];
@@ -265,75 +251,47 @@ function showQuote() {
 
 function nextQuote() {
     currentIndex++;
-    if (currentIndex >= quotes.length) {
-        currentIndex = 0;
-    }
+    if (currentIndex >= quotes.length) currentIndex = 0;
     showQuote();
-
-    function saveQuote() {
-        let saved = JSON.parse(localStorage.getItem("savedQuotes")) || [];
-        saved.push(quotes[currentIndex]);
-        localStorage.setItem("savedQuotes", JSON.stringify(saved));
-        alert("Quote saved ??");
-    }
-
-
-    function createBubbles(num) {
-        const bubbleContainer = document.querySelector(".bubbles");
-        for (let i = 0; i < num; i++) {
-            const bubble = document.createElement("div");
-            bubble.classList.add("bubble");
-            let size = Math.random() * 20 + 10; // 10px - 30px
-            bubble.style.width = size + "px";
-            bubble.style.height = size + "px";
-            bubble.style.left = Math.random() * 100 + "%";
-            bubble.style.animationDuration = 5 + Math.random() * 5 + "s";
-            bubbleContainer.appendChild(bubble);
-        }
-    }
-
-    createBubbles(30); // Create 30 bubbles
-
 }
 
 function toggleMusic() {
     const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+
     if (music.paused) {
         music.play();
+        btn.innerText = "Pause Music ??";
     } else {
         music.pause();
+        btn.innerText = "Play Music ??";
     }
 }
 
-function showQuote() {
-    const quoteEl = document.getElementById("quoteText");
-    quoteEl.style.opacity = 0; // fade out
-    setTimeout(() => {
-        quoteEl.innerText = quotes[currentIndex];
-        quoteEl.style.opacity = 1; // fade in
-    }, 300);
+window.onload = showQuote;
+
+function saveName() {
+    const name = document.getElementById("userName").value;
+    if (name === "") return;
+
+    document.getElementById("nameBox").style.display = "none";
+    document.getElementById("quoteBox").style.display = "block";
+    document.getElementById("greeting").innerText = "Hi " + name + ", here's your quote of the day";
+
+    showQuote();
 }
 
-const music = document.getElementById("bgMusic");
-const playBtn = document.getElementById("playMusicBtn");
+const bubblesContainer = document.querySelector('.bubbles');
 
-// Play music on first click anywhere on page
-let musicStarted = false;
+for (let i = 0; i < 30; i++) {
+    const bubble = document.createElement('span');
+    bubble.classList.add('bubble');
 
-document.addEventListener("click", function () {
-    if (!musicStarted) {
-        music.play().catch(() => {
-            // ignore errors if browser still blocks
-        });
-        musicStarted = true;
-        playBtn.style.display = "none"; // hide button once started
-    }
-});
+    const size = Math.random() * 40 + 10;
+    bubble.style.width = size + 'px';
+    bubble.style.height = size + 'px';
+    bubble.style.left = Math.random() * 100 + '%';
+    bubble.style.animationDuration = Math.random() * 5 + 5 + 's';
 
-// Optional: allow manual toggle if you want button visible
-playBtn.addEventListener("click", () => {
-    if (music.paused) music.play();
-    else music.pause();
-});
-
-// JavaScript source code
+    bubblesContainer.appendChild(bubble);
+}
